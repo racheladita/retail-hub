@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap');
+
+:root {
+    --primary-color: #a855f7;
+    --primary-glow: rgba(168, 85, 247, 0.4);
+    --accent-gold: #fbbf24;
+    --accent-teal: #2dd4bf;
+    --accent-fuchsia: #e879f9;
+    --accent-emerald: #34d399;
+    --accent-silver: #94a3b8;
+    --background-dark: #05050a;
+    --surface-dark: #0f101a;
+    --text-light: #fafafa;
+    --text-dim: #a1a1aa;
+    --border-color: rgba(148, 163, 184, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-dark);
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.1), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(45, 212, 191, 0.08), transparent 40%);
+    background-attachment: fixed;
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.app-header {
+    padding: 4rem 2rem 3rem 2rem; /* Reduced from 6rem */
+    text-align: center;
+    position: relative;
+}
+
+.header-content h1 {
+    font-size: 2.6rem; /* Slightly smaller for better balance */
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff 40%, var(--accent-fuchsia) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1.5px;
+}
+
+.header-content p {
+    color: var(--accent-silver);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Main Container */
+.app-container {
+    flex: 1;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 3rem 4rem 3rem;
+}
+
+/* Back Button - ABSOLUTE TOP LEFT with higher Z-INDEX */
+.back-container {
+    position: absolute;
+    top: 6rem; /* Lowered a bit to avoid nav overlap but stay prominent */
+    left: 3rem;
+    z-index: 1000;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    padding: 0.8rem 1.6rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    border: none;
+}
+
+.back-btn:hover {
+    transform: translateX(-5px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.6);
+}
+
+/* Menu Section (Home Page Cards) */
+.menu-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+    padding: 1rem 0;
+}
+
+.menu-card {
+    background: rgba(15, 16, 26, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: all 0.4s;
+    animation: floating 4s ease-in-out infinite; /* Added animation */
+}
+
+.menu-card:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.menu-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: var(--accent-fuchsia);
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.15);
+}
+
+.menu-card h2 {
+    color: #fff;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.menu-card p {
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.menu-link {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-fuchsia));
+    color: #fff;
+    text-decoration: none;
+    border-radius: 14px;
+    font-weight: 800;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-link:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(232, 121, 249, 0.5);
+    filter: brightness(1.1);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Filter Row - VERTICAL STACK for Clarity */
+.filter-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    width: 100%;
+}
+
+#table-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.filter-header-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* View Switcher repositioning - ALIGNED WITH TITLE */
+view-tabs {
+    margin-bottom: 0; /* Removing extra margin since it's now in the header line */
+}
+
+/* Data Section */
+.data-section {
+    background: rgba(15, 16, 26, 0.4);
+    backdrop-filter: blur(12px);
+    padding: 3rem;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    min-height: 500px;
+    position: relative;
+}
+
+/* Status Messages */
+.message-empty {
+    text-align: center;
+    color: var(--accent-silver);
+    padding: 7rem 2rem !important;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--accent-silver);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+/* Helper Grids */
+.transaction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 2.5rem;
+}

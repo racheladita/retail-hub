@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Dashboard - Home</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Components -->
+    <script type="module" src="js/components/navbar.js" defer></script>
+    <script type="module" src="js/components/summaryStats.js" defer></script>
+</head>
+<body>
+    <app-navbar></app-navbar>
+    <header class="app-header">
+        <div class="header-content">
+            <h1>RETAIL HUB DASHBOARD</h1>
+            <p>Select a view to proceed</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Summary Stats Component -->
+        <summary-stats></summary-stats>
+
+        <section class="menu-section">
+            <div class="menu-card">
+                <h2>Retail Transactions</h2>
+                <p>View all available retail transaction data.</p>
+                <a href="retailData.html" class="menu-link">Retail Transaction</a>
+            </div>
+
+            <div class="menu-card">
+                <h2>Payment Methods</h2>
+                <p>Filter transactions by their payment method.</p>
+                <a href="paymentInfo.html" class="menu-link">Filter By Payment</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Retail Hub. All rights reserved.</p>
+    </footer>
+</body>
+</html>

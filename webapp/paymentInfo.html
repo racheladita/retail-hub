@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter by Payment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/filterPayment.js" defer></script>
+</head>
+<body>
+    <app-navbar></app-navbar>
+
+    <div class="back-container">
+        <a href="index.html" class="back-btn">
+            <span>←</span> Back to Dashboard
+        </a>
+    </div>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Payment Methods</h1>
+            <p>Filter and analyze transactions by payment type</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <section class="data-section">
+            <!-- Contextual Stats for Filtered Data -->
+            <summary-stats id="context-stats"></summary-stats>
+
+            <div class="filter-row">
+                <div class="filter-header-line">
+                    <h2 id="table-title">Select a Payment Method</h2>
+                    <!-- Tabs will be appended here by JS -->
+                </div>
+                <filter-select id="payment-filter" label="Choose Payment Method:" type="paymentMethod"></filter-select>
+            </div>
+
+            <div id="transaction-table-placeholder"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Retail Hub. All rights reserved.</p>
+    </footer>
+</body>
+</html>

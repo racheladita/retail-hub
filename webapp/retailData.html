@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Data</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/retailData.js" defer></script>
+</head>
+<body>
+    <app-navbar></app-navbar>
+
+    <div class="back-container">
+        <a href="index.html" class="back-btn">
+            <span>←</span> Back to Dashboard
+        </a>
+    </div>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Retail Transactions</h1>
+            <p>Exploration of your top 5 retail records</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <section class="data-section">
+            <!-- Container for dynamic transaction cards -->
+            <div id="transaction-table-container"></div>
+            <div id="transaction-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Retail Hub. All rights reserved.</p>
+    </footer>
+</body>
+</html>
